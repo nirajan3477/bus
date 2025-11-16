@@ -1,0 +1,44 @@
+/* 1. Page Wrapper
+   Creates the dark gradient background (same as login/customer)
+*/
+.organizer-page-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #16213e, #1a1a2e);
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+/* 2. Content Container
+   Centers the content cards with a max-width
+*/
+.organizer-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.5rem; /* Adds space between the header and the create-trip card */
+}
+
+/* 3. Page Header Card Style
+   This styles your "Organizer Dashboard" panel
+*/
+.organizer-header-card {
+  background: #1e1e2d; /* Matches the other cards */
+  border-radius: 18px;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  color: #f0f0f0;
+}
+
+.organizer-header-card h2 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 1.75rem; /* A bit larger for a page title */
+}
+
+.organizer-header-card p {
+  margin: 0;
+  color: #c0c0c0; /* Softer color for the subtitle */
+  font-size: 1rem;
+}

@@ -1,0 +1,125 @@
+/* 1. Full Page Wrapper */
+.register-page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #16213e, #1a1a2e);
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+/* 2. The Glowing Gradient Border */
+.register-glow-wrapper {
+  padding: 4px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #f7971e, #ff7e5f);
+  transition: all 0.3s ease;
+}
+.register-glow-wrapper:hover {
+  box-shadow: 0 0 25px #f7971e;
+}
+
+/* 3. The Form Container */
+.register-form-container {
+  width: 380px;
+  background: #1e1e2d;
+  padding: 2.5rem;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  color: #ffffff;
+  box-sizing: border-box;
+}
+@media (max-width: 480px) {
+  .register-form-container {
+    width: 100%;
+    padding: 2rem;
+  }
+}
+
+.register-form h2 {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 2rem;
+  color: #f0f0f0;
+}
+
+/* 4. Input Fields & Select */
+.input-group {
+  margin-bottom: 1.25rem; /* Tighter spacing for more fields */
+  position: relative;
+}
+.input-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #c0c0c0;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.input-group input,
+.role-select {
+  width: 100%;
+  padding: 0.85rem;
+  border: 1px solid #444;
+  background: #2a2a3a;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.input-group input:focus,
+.role-select:focus {
+  outline: none;
+  border-color: #f7971e;
+  box-shadow: 0 0 10px rgba(247, 151, 30, 0.5);
+}
+
+/* 5. The Gradient Register Button */
+.register-button {
+  width: 100%;
+  padding: 0.9rem;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #ff416c, #f7971e);
+  color: white;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  margin-top: 1rem; 
+}
+.register-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 75, 43, 0.4);
+}
+
+/* 6. The "Login" Link */
+.login-link {
+  margin-top: 1.5rem;
+  color: #aaa;
+  text-align: center;
+  font-size: 0.9rem;
+}
+.login-link a {
+  color: #4db8ff;
+  text-decoration: none;
+  font-weight: 500;
+}
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+/* 7. Error Message */
+.error {
+  background-color: #5d1a1a;
+  color: #ffc0c0;
+  border: 1px solid #e53e3e;
+  padding: 0.75rem;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}

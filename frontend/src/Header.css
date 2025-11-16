@@ -1,0 +1,97 @@
+/* 1. Main Navbar Container */
+.header-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* Use our dark card color for the background */
+  background-color: #1e1e2d; 
+  padding: 1rem 2rem;
+  /* A subtle border to separate it from the page content */
+  border-bottom: 1px solid #3a3a5a;
+  color: #f0f0f0;
+}
+
+/* 2. Left Side (Logo & Nav) */
+.header-nav-left {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem; /* Adds space between logo and links */
+}
+
+.header-logo {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none; /* In case you use a <Link> */
+}
+
+.header-nav-links {
+  display: flex;
+  gap: 1.25rem;
+}
+
+/* 3. NavLink Styling (Normal, Hover, and Active) */
+.header-nav-links a {
+  color: #c0c0c0; /* Softer color for inactive links */
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: color 0.2s;
+}
+.header-nav-links a:hover {
+  color: #ffffff;
+}
+/* This class is added automatically by NavLink */
+.header-nav-links a.active {
+  color: #f7971e; /* Our main accent color */
+  font-weight: 600;
+}
+
+/* 4. Right Side (User Info & Actions) */
+.header-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-user-info {
+  font-size: 0.9rem;
+  color: #aaa; 
+}
+
+/* 5. Styled Logout Button */
+.btn-logout {
+  padding: 0.5rem 1rem;
+  border: 1px solid #ff416c; /* Use our gradient colors */
+  background: transparent;
+  color: #ff416c;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-logout:hover {
+  background: #ff416c;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 65, 108, 0.5);
+}
+
+/* 6. Auth Links (Login/Register) */
+.header-auth-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.header-auth-links a {
+  color: #4db8ff; /* Tech-blue from our login page */
+  text-decoration: none;
+  font-weight: 500;
+}
+.header-auth-links a:hover {
+  text-decoration: underline;
+}
+.header-auth-links span {
+  color: #555;
+}

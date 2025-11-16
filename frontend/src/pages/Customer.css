@@ -1,0 +1,260 @@
+/* 1. Page Layout */
+.booking-page-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #16213e, #1a1a2e);
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.booking-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* 2. Reusable Card Style */
+.booking-card {
+  background: #1e1e2d;
+  border-radius: 18px;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  color: #f0f0f0;
+}
+.booking-card h2,
+.booking-card h3 {
+  margin-top: 0;
+  color: #ffffff;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+/* 3. Reusable Button Styles */
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn:disabled {
+  background: #555;
+  color: #999;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: linear-gradient(90deg, #ff416c, #f7971e);
+  color: white;
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 75, 43, 0.4);
+}
+.btn-secondary {
+  background: #3a3a5a;
+  color: #f0f0f0;
+}
+.btn-secondary:hover:not(:disabled) {
+  background: #4a4a6a;
+}
+.btn-ghost {
+  background: transparent;
+  color: #4db8ff;
+  padding-left: 0;
+  padding-right: 0;
+}
+.btn-ghost:hover:not(:disabled) {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* 4. TripPicker Styles */
+.trip-selector-card {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+}
+.trip-selector-card h2 {
+  margin: 0;
+  flex-basis: 100%; /* Title on its own line */
+}
+.trip-selector-card label {
+  font-weight: 500;
+  color: #c0c0c0;
+}
+.trip-dropdown {
+  flex-grow: 1;
+  min-width: 250px;
+  padding: 0.85rem;
+  background: #2a2a3a;
+  color: #ffffff;
+  border: 1px solid #444;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+.trip-dropdown:focus {
+  outline: none;
+  border-color: #f7971e;
+}
+.trip-picker-message {
+  padding: 1rem;
+  text-align: center;
+  color: #c0c0c0;
+}
+
+/* 5. TripDetails Styles */
+.trip-details-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem 1.5rem;
+  color: #c0c0c0;
+}
+.trip-details-grid dt { /* Label */
+  font-weight: 600;
+  color: #ffffff;
+}
+.trip-stats {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  color: #aaa;
+  font-size: 0.9rem;
+}
+.trip-stats span {
+  padding: 0.25rem 0.75rem;
+  background: #2a2a3a;
+  border-radius: 12px;
+}
+.trip-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 1rem;
+}
+
+/* 6. SeatMap Styles */
+.seat-map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+.seat-map-header-title h2 {
+  margin: 0;
+}
+.seat-map-header-title p {
+  margin: 0;
+  color: #c0c0c0;
+  font-size: 0.9rem;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.85rem;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.legend-box {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.seat-grid-container {
+  background: #12121e;
+  border-radius: 12px;
+  padding: 2rem;
+  margin-top: 1.5rem;
+  overflow-x: auto;
+}
+.seat-grid {
+  display: grid;
+  /* Auto-fit columns, min 50px, max 1fr */
+  grid-template-columns: repeat(auto-fit, minmax(50px, 1fr)); 
+  gap: 0.75rem;
+  max-width: 400px; /* Adjust as needed */
+  margin: 0 auto;
+}
+.seat-grid-row {
+  display: contents; /* Makes row act as a direct child of grid */
+}
+
+/* 7. Individual Seat Styles */
+.seat {
+  position: relative;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 1px solid #5a5a7a;
+  transition: all 0.2s ease;
+}
+.seat .label {
+  line-height: 1;
+}
+.seat .timer {
+  position: absolute;
+  bottom: 3px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #12121e;
+  line-height: 1;
+}
+.seat.available {
+  background: #3a3a5a;
+  color: #c0c0c0;
+  cursor: pointer;
+}
+.seat.available:hover:not(:disabled) {
+  background: #4a4a6a;
+  border-color: #f7971e;
+  color: #ffffff;
+}
+.seat.sold {
+  background: #2a2a3a;
+  color: #666;
+  border-color: #444;
+  cursor: not-allowed;
+}
+.seat.held {
+  background: #d4a017; /* Amber/Yellow */
+  color: #12121e;
+  border-color: #f7c04a;
+  cursor: not-allowed;
+}
+/* Our held seats are also clickable */
+.seat.held-by-me {
+  cursor: pointer;
+}
+.seat.selected {
+  background: linear-gradient(90deg, #ff416c, #f7971e);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  border-color: #f7971e;
+  box-shadow: 0 0 15px rgba(255, 75, 43, 0.5);
+}
+.seat.selected .timer {
+  color: #ffffff;
+  text-shadow: 0 0 3px rgba(0,0,0,0.5);
+}
+
+/* 8. SeatMap Actions */
+.seat-map-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}

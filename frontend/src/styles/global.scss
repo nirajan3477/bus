@@ -1,0 +1,68 @@
+$bg: #0b1020;
+$card: #11182d;
+$ink: #e8eefc;
+$muted: #9db0d5;
+$green: #14b866;
+$yellow: #f5b301;
+$red: #e34a4a;
+$blue: #2d7ff9;
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; background: $bg; color: $ink; }
+a { color: $blue; }
+
+.app { padding: 24px; max-width: 900px; margin: 0 auto; }
+.panel {
+  background: $card; border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px; padding: 16px; margin-top: 16px;
+}
+.row { display: flex; gap: 8px; }
+.row.between { justify-content: space-between; align-items: center; }
+.sub { color: $muted; font-size: 14px; margin-top: 4px; }
+
+.trip-picker { display: flex; gap: 8px; align-items: center; }
+.trip-picker select { background: $card; color: $ink; border: 1px solid #233; border-radius: 8px; padding: 8px; }
+
+.legend { display: flex; align-items: center; gap: 12px; font-size: 14px; color: $muted;
+  .seat.demo { width: 16px; height: 16px; border-radius: 6px; display: inline-block; border: 1px solid #24304a; }
+  .available { background: #18223a; }
+  .held { background: $yellow; border-color: darken($yellow, 10%); }
+  .sold { background: $red; border-color: darken($red, 10%); }
+  .selected { background: $green; border-color: darken($green, 10%); }
+}
+
+.grid { display: grid; grid-auto-rows: minmax(56px, auto); gap: 10px; margin-top: 16px; }
+.grid .row { gap: 10px; }
+
+.seat {
+  width: 64px; height: 56px; border-radius: 10px;
+  border: 1px solid #24304a; background: #18223a; color: $ink;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  cursor: pointer; transition: transform .05s ease;
+  .label { font-weight: 700; font-size: 14px; }
+  .timer { font-size: 12px; color: $bg; background: rgba(255,255,255,0.85); border-radius: 8px; padding: 1px 6px; margin-top: 4px; }
+  &:active { transform: translateY(1px); }
+  &.available:hover { outline: 2px solid rgba(45,127,249,.5); }
+  &.held { background: $yellow; color: #111; }
+  &.sold { background: $red; }
+  &.selected { background: $green; }
+}
+.actions { display: flex; gap: 10px; margin-top: 16px;
+  button {
+    background: #1c2743; color: $ink; border: 1px solid #2a3757; border-radius: 10px; padding: 10px 14px; cursor: pointer;
+    &:disabled { opacity: .5; cursor: not-allowed; }
+  }
+}
+.form {
+  display: grid; gap: 12px;
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: $muted; }
+  input, textarea, select {
+    background: #0f1730; color: $ink; border: 1px solid #233; border-radius: 8px; padding: 8px;
+  }
+  .error { color: #ff7070; background: rgba(227,74,74,0.1); border: 1px solid rgba(227,74,74,.4); padding: 8px; border-radius: 8px; }
+}
+.kv { display: grid; gap: 6px; color: $ink; }
+.stats { display: flex; gap: 12px; margin-top: 8px; color: $muted; }
+a { text-decoration: none; margin-right: 8px; }
+.panel button { background: #1c2743; color: $ink; border: 1px solid #2a3757; border-radius: 8px; padding: 8px 12px; cursor: pointer; }

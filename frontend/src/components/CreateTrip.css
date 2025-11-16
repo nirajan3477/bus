@@ -1,0 +1,133 @@
+/* 1. The Card Container
+   This is the main "card" style from our other pages.
+*/
+.create-trip-card {
+  background: #1e1e2d;
+  border-radius: 18px;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  color: #f0f0f0;
+  margin-bottom: 2rem; /* Add space if it's stacked with other cards */
+}
+
+.create-trip-card h2 {
+  margin-top: 0;
+  color: #ffffff;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+/* 2. Form Grid Layout
+   This creates the 2-column layout and stacks to 1 column on mobile.
+*/
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+/* On screens smaller than 768px, stack the grid */
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 3. Form Group
+   This styles the new label/input wrapper
+*/
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem; /* Space between label and input */
+}
+
+.form-group label {
+  color: #c0c0c0;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* 4. Form Input Styling
+   This styles all inputs and textareas to match our login page.
+*/
+.form-input {
+  width: 100%;
+  padding: 0.85rem;
+  border: 1px solid #444;
+  background: #2a2a3a;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 1rem;
+  font-family: inherit;
+  box-sizing: border-box; /* Crucial for padding to work right */
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #f7971e; /* Orange border on focus */
+  box-shadow: 0 0 10px rgba(247, 151, 30, 0.5); /* Orange glow */
+}
+
+/* Specific for textareas */
+textarea.form-input {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Fix for dark-mode datetime-local icon */
+input[type="datetime-local"] {
+  color-scheme: dark;
+}
+
+
+/* 5. Error Message
+   This is the same style from our Login.css
+*/
+.error {
+  background-color: #5d1a1a;
+  color: #ffc0c0;
+  border: 1px solid #e53e3e;
+  padding: 0.75rem;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.9rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem; /* Space before button */
+}
+
+/* 6. Form Actions & Button
+   This aligns the button to the right and styles it.
+*/
+.form-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-end; /* Aligns button to the right */
+}
+
+/* Base button style */
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Primary Button (for "Create") */
+.btn-primary {
+  background: linear-gradient(90deg, #ff416c, #f7971e);
+  color: white;
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 75, 43, 0.4);
+}
+.btn-primary:disabled {
+  background: #555;
+  color: #999;
+  cursor: not-allowed;
+}
